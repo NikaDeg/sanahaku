@@ -19,3 +19,5 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+# Frontend build output served by the backend (built on deploy)
+backend/view/
