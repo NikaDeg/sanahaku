@@ -127,7 +127,9 @@ async function findVideo(query, lemma='', page=1, pageSize=100){
 
     let doc = await WordSearch.findOne({query: q, lemma: l});
 
-    if (!doc) {
+    // Re-search when nothing is cached or the cached search found nothing
+    // (an empty result is often a temporary YouTube failure, not a real "no videos")
+    if (!doc || doc.results.length === 0) {
         const matchesByVideo = await findWordAcrossFinnishVideos(q)
         
         const results = matchesByVideo.flatMap( v =>
@@ -138,6 +140,9 @@ async function findVideo(query, lemma='', page=1, pageSize=100){
             }))
         )
 
+        if (results.length === 0) {
+            return { query: q, lemma: l, total: 0, page: pageNum, pageSize: pageSizeNum, results: [] };
+        }
         doc = await WordSearch.findOneAndUpdate(
             { query: q, lemma: l },
             { $set: { results, fetchedAt: new Date() } },
