@@ -76,15 +76,10 @@ async function searchWordInVideo(videoId, targetWord) {
     try {
         transcript = await YoutubeTranscript.fetchTranscript(videoId, { lang: 'fi' });
     } catch (err) {
-        const res = await youtube.captions.list({ part: 'snippet', videoId: videoId });
-        const tracks = res.data.items.map(i => `${i.snippet.language}/${i.snippet.trackKind}`);
+        // (captions.list debug calls removed: 50 quota units per video)
         console.log(`❌ ${videoId}:`, err.message);
-        console.log(`   API says: ${tracks.length ? tracks.join(', ') : 'NO TRACKS'}`);
         return [];
     }
-
-    const res = await youtube.captions.list({ part: 'snippet', videoId: videoId });
-    console.log(res.data.items.map(i => `${videoId}:` + i.snippet.language + '/' + i.snippet.trackKind ));
 
     const hits = [];
     for (const entry of transcript) {

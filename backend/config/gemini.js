@@ -20,12 +20,22 @@ const model = async (prompt, options = {}) => {
   const contents = [{ role: "user", parts: [{ text: prompt }] }];
 
   try {
-    const response = await genAI.models.generateContent({
-      model: MODEL_NAME,
-      contents,
-      // You can adjust the temperature for more or less randomness in the output
-      config: { temperature: 0.1, ...options },
-    });
+    // Retry briefly when Gemini is temporarily overloaded (503 "high demand")
+    let response;
+    for (let attempt = 1; ; attempt++) {
+      try {
+        response = await genAI.models.generateContent({
+          model: MODEL_NAME,
+          contents,
+          // You can adjust the temperature for more or less randomness in the output
+          config: { temperature: 0.1, ...options },
+        });
+        break;
+      } catch (err) {
+        if (err.status !== 503 || attempt >= 3) throw err;
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
+      }
+    }
 
     if (process.env.DEBUG_GEMINI === "true") {
       console.log("🔍 FULL Gemini SDK response object:", JSON.stringify(response, null, 2));

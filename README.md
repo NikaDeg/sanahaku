@@ -36,6 +36,8 @@ cd frontend && npm install && npm run dev     # app on :5173 (proxies /api to :4
 ## Deployment
 One Render web service, defined in [`render.yaml`](render.yaml), runs everything. The React app is built into `backend/view`, and Express serves it next to the API. Because the frontend and API share one origin, the auth cookie works without any cross-site setup.
 
+**Video search in the live demo:** YouTube blocks transcript downloads from cloud servers. Video results for the suggested words ("Kokeile näitä") are therefore pre-fetched from a regular connection with `backend/scripts/seed-searches.js` and cached in MongoDB. AI texts and saved words work for any word. Run locally, video search works for every word.
+
 ## Team
 gesk-u · Maria Mazaeva · Veranika (NikaDeg) · Anastasiia · bombum
 
