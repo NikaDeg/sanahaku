@@ -39,6 +39,8 @@ One Render web service, defined in [`render.yaml`](render.yaml), runs everything
 **Video search in the live demo:** YouTube blocks transcript downloads from cloud servers. Video results for the suggested words ("Kokeile näitä") are therefore pre-fetched from a regular connection with `backend/scripts/seed-searches.js` and cached in MongoDB. AI texts and saved words work for any word. Run locally, video search works for every word.
 
 ## Team
-gesk-u · Maria Mazaeva · Veranika (NikaDeg) · Anastasiia · bombum
+@gesk-u · @maria-mazaeva · @NikaDeg · @Bombum451
+
+**My part (NikaDeg):** the AI word-info and example-sentence endpoints (Gemini), the Finnish voiceover, the Swagger API docs, the header, search box and suggested-words components, tests for word generation, and the Render deployment.
 
 Mirrored from [gesk-u/WB_project_Metropolia](https://github.com/gesk-u/WB_project_Metropolia). The full commit history is kept.
